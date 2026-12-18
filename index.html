@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIZZY GAMES STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0018;color:#fff;padding-bottom:90px}
+.hero{position:relative;height:320px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,#0b0018 5%,transparent 60%)}
+.hero-content{position:absolute;bottom:0;left:0;right:0;padding:16px;text-align:center}
+.hero-content h1{font-size:40px;font-weight:900}.hero-content h1 span{color:#c084ff}
+.hero-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.hero-btns button{border:none;padding:11px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-purple{background:#c084ff;color:#000}.btn-dark{background:#1a1a2e;color:#fff;border:1px solid #444 !important}
+.top-right{position:absolute;top:12px;right:12px;background:#00c853;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+.top-left{position:absolute;top:12px;left:12px;background:#c084ff;color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+.wa-box{background:#0f2b1a;border:1px solid #1e5a33;margin:14px;border-radius:14px;padding:14px}
+.wa-box p{font-size:12px;color:#ccc;margin:6px 0}
+.wa-btn{background:#00c853;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;float:right;cursor:pointer}
+.sec{padding:0 14px;margin-top:18px}.sec h2{font-size:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1a0b2e;border-radius:14px;overflow:hidden;position:relative;border:1px solid #2a1a4a;cursor:pointer}
+.card img{width:100%;height:150px;object-fit:cover}.card-body{padding:10px}.card-body h3{font-size:13px}.card-body p{font-size:11px;color:#aaa;margin-top:4px}
+.trend{position:absolute;top:8px;left:8px;background:#ff4444;color:#fff;font-size:10px;padding:4px 8px;border-radius:12px;font-weight:bold}
+.cat{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);font-size:10px;padding:4px 8px;border-radius:12px}
+.price{color:#00ff88;font-weight:bold;margin-top:6px}.buy{width:100%;background:#c084ff;border:none;padding:9px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0f0f1a;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:20}
+.bottom div{text-align:center;font-size:11px;cursor:pointer}.bottom .icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 4px}
+.g-green{background:#00ff88}.g-purple{background:#8b5cf6}.g-dark{background:#333}
+.detail{padding:14px;display:none}.detail img{width:100%;height:220px;object-fit:cover;border-radius:14px}.detail h2{margin:12px 0 6px;font-size:22px}.detail p{color:#ccc;font-size:13px;line-height:1.6}
+.section{background:#16161f;margin:12px;border-radius:12px;padding:15px;border:1px solid #333}.section h2{color:#ffcc00;font-size:17px;margin-bottom:10px}
+input,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #444;background:#222;color:#fff}
+.add-btn{width:100%;background:#ffcc00;border:none;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+.pay-box{background:#002b1a;border:1px solid #00ff88;padding:12px;border-radius:10px;text-align:center}.pay-box b{font-size:20px;color:#00ff88}
+.ok{background:#003d1f;padding:10px;border-radius:8px;margin-top:10px;display:none}
+.user-card{background:#222;padding:12px;border-radius:10px;margin:8px 0;border:1px solid #444}
+.badge-wait{background:#ffcc00;color:#000;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:bold}
+.badge-ok{background:#00ff88;color:#000;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:bold}
+.badge-no{background:#ff4444;color:#fff;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:bold}
+.small-btn{padding:8px 12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-right:6px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="home">
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900">
+<div class="hero-overlay"></div>
+<div class="top-left" onclick="showRegister()">👤 Jisajili / Ingia</div>
+<div class="top-right" onclick="askPassword()">🔒 Admin</div>
+<div class="hero-content">
+<h1>KIZZY <span>GAMES STORE</span></h1>
+<p style="font-size:12px;color:#ddd" id="welcomeText">Karibu! Jisajili kwanza ili uweze kudownload games</p>
+<div class="hero-btns">
+<button class="btn-purple" onclick="scrollToGames()">Browse all games</button>
+<button class="btn-dark" onclick="feelingLucky()">🎲 I'm feeling lucky</button>
+</div></div></div>
+<div class="section" id="registerSec">
+<h2>👤 JISAJILI / INGIA</h2>
+<div id="registerForm">
+<input id="regName" placeholder="Jina lako kamili">
+<input id="regPhone" placeholder="Namba ya simu (mf: 0632715850)">
+<input id="regPass" type="password" placeholder="Weka Password yako">
+<button class="add-btn" onclick="registerUser()">JISAJILI SASA ✅</button>
+<p style="font-size:11px;color:#aaa;margin-top:8px">Ukishajisajili, subiri Admin akuthibitishe.</p>
+<p style="font-size:12px;text-align:center;margin-top:8px">Umeshajisajili? <a href="#" onclick="showLogin()" style="color:#00ff88">Ingia hapa</a></p>
+</div>
+<div id="loginForm" style="display:none">
+<input id="loginPhone" placeholder="Namba yako ya simu">
+<input id="loginPass" type="password" placeholder="Password yako">
+<button class="add-btn" onclick="loginUser()">INGIA 🔓</button>
+<p style="font-size:12px;text-align:center;margin-top:8px">Huna account? <a href="#" onclick="showRegisterForm()" style="color:#00ff88">Jisajili</a></p>
+</div>
+<div id="myStatus" style="display:none"></div>
+</div>
+<div class="wa-box">
+<h3 style="color:#00ff88">🟢 Follow WhatsApp Channel</h3>
+<p>Pata games nyingi zaidi, updates na trailers.</p>
+<button class="wa-btn" onclick="window.open('https://wa.me/255632715850','_blank')">Follow WhatsApp</button>
+<div style="clear:both"></div>
+<p>📞 Malipo: <b style="color:#00ff88">0632715850</b></p>
+</div>
+<div class="sec" id="gamesSec">
+<h2>🔥 TRENDING NOW</h2><div class="grid" id="trendingList"></div>
+<h2 style="margin-top:20px">🎮 RECENTLY ADDED</h2><div class="grid" id="gamesList"></div>
+</div>
+<div class="section" id="adminUsersSec" style="display:none">
+<h2>✅ THIBITISHA WATU WALIOJISAJILI</h2>
+<div id="usersList"></div>
+</div>
+<div class="section" id="paySec">
+<h2>💰 LIPA & THIBITISHA MALIPO</h2>
+<div class="pay-box"><p>Tuma pesa kwenda:</p><b>0632715850</b><p style="margin-top:6px">Jina: KIZZY GAMES STORE</p><p id="payText">Chagua game kwanza</p></div>
+<input id="custName" placeholder="Jina lako"><input id="custGame" placeholder="Game uliyonunua"><input id="transCode" placeholder="CODE ya muamala"><input id="custPhone" placeholder="Namba yako">
+<button class="add-btn" onclick="verifyPayment()">THIBITISHA MALIPO ✅</button>
+<div id="verifyOk" class="ok">✅ MALIPO YAMETHIBITISHWA! Tutakutumia link kupitia WhatsApp.</div>
+</div>
+<div class="section" id="addSec" style="display:none">
+<h2>🔒 ADMIN - WEKA GAME MPYA</h2>
+<input id="gName" placeholder="Jina la Game"><input id="gPrice" placeholder="Bei"><input id="gCat" placeholder="Aina (ACTION / TZ GAMES)"><input id="gImg" placeholder="Link ya Picha ya Game"><input id="gLink" placeholder="Link ya Download"><textarea id="gDesc" placeholder="Maelezo ya game"></textarea>
+<button class="add-btn" onclick="addGame()">WEKA GAME ✅</button>
+<button onclick="logoutAdmin()" style="width:100%;margin-top:8px;background:#ff4444;color:#fff;border:none;padding:10px;border-radius:8px">Toka (Lock)</button>
+</div>
+</div>
+<div class="detail" id="detailPage">
+<button onclick="backHome()" style="background:#333;color:#fff;border:none;padding:8px 14px;border-radius:20px">⬅ Rudi</button>
+<img id="dImg" src=""><h2 id="dName"></h2><p><span id="dCat"></span> • <span id="dDate"></span> • ⭐ 5.0</p><p id="dDesc" style="margin-top:10px"></p>
+<div style="background:#1a0b2e;padding:14px;border-radius:12px;margin-top:12px;word-break:break-all;font-size:12px"><b>Download Links:</b><br><span id="dLink"></span><br><br><b>Malipo:</b> <span id="dPrice"></span> kwenda <b>0632715850</b></div>
+<button class="add-btn" style="background:#00ff88;margin-top:12px" onclick="buyFromDetail()">NUNUA / LIPA SASA 💰</button>
+</div>
+<div class="bottom">
+<div onclick="showHome()"><div class="icon g-green">🎮</div>TZ Games</div>
+<div onclick="feelingLucky()"><div class="icon g-purple">🎲</div>MES</div>
+<div onclick="showPay()"><div class="icon g-dark">🎰</div>Lipa</div>
+</div>
+<script>
+const ADMIN_PASSWORD="Kizzy2026";
+let isAdmin=false;
+let currentUser=JSON.parse(localStorage.getItem('kizzyCurrentUser'))||null;
+let users=JSON.parse(localStorage.getItem('kizzyUsers'))||[];
+let games=JSON.parse(localStorage.getItem('kizzyGames2'))||[
+{name:"ETS 2 MOD TZ FULL PACKED",cat:"ACTION",price:3000,img:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600",link:"https://wa.me/255632715850?text=Nataka%20ETS2",desc:"ETS YA SIMU. NO PASSWORD.",date:"2026-12-13"},
+{name:"RED DEAD REDEMPTION",cat:"ACTION",price:5000,img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600",link:"https://wa.me/255632715850?text=Nataka%20Red%20Dead",desc:"ROCKSTAR GAMES. Open World.",date:"2026-12-13"},
+{name:"FC MOBILE 2027",cat:"FOOTBALL",price:2500,img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600",link:"https://wa.me/255632715850?text=Nataka%20FC%20Mobile",desc:"NEW RELEASE!!! FIFA 16 MOD FC 27.",date:"2026-12-13"},
+{name:"GTA V",cat:"ACTION",price:6000,img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600",link:"https://wa.me/255632715850?text=Nataka%20GTA%20V",desc:"GRAND THEFT AUTO V Full Pack.",date:"2026-12-13"}];
+let currentGame=null;
+function updateWelcome(){
+if(currentUser){
+let u=users.find(x=>x.phone===currentUser.phone)||currentUser;
+if(u.status==='verified'){document.getElementById('welcomeText').innerHTML=`Karibu <b>${u.name}</b> ✅ Umethibitishwa!`;document.getElementById('myStatus').innerHTML=`<div class="user-card"><b>${u.name}</b> <span class="badge-ok">✅ UMETHIBITISHWA</span><br><button class="small-btn" style="background:#ff4444;color:#fff" onclick="logoutUser()">Toka</button></div>`;}
+else if(u.status==='rejected'){document.getElementById('welcomeText').innerHTML=`Samahani ${u.name} ❌ Umekataliwa.`;document.getElementById('myStatus').innerHTML=`<div class="user-card"><b>${u.name}</b> <span class="badge-no">❌ UMEKATALIWA</span><br><button class="small-btn" style="background:#ff4444;color:#fff" onclick="logoutUser()">Toka</button></div>`;}
+else{document.getElementById('welcomeText').innerHTML=`Karibu ${u.name} ⏳ Unasubiri uthibitisho.`;document.getElementById('myStatus').innerHTML=`<div class="user-card"><b>${u.name}</b> <span class="badge-wait">⏳ INASUBIRI</span><br><button class="small-btn" style="background:#ff4444;color:#fff" onclick="logoutUser()">Toka</button></div>`;}
+document.getElementById('myStatus').style.display='block';document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='none';}}
+function showRegister(){document.getElementById('registerSec').scrollIntoView({behavior:'smooth'});}
+function showLogin(){document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='block';}
+function showRegisterForm(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block';}
+function registerUser(){let name=document.getElementById('regName').value.trim();let phone=document.getElementById('regPhone').value.trim();let pass=document.getElementById('regPass').value.trim();if(!name||!phone||!pass){alert("Jaza sehemu zote");return;}if(users.find(u=>u.phone===phone)){alert("Hii namba imeshajisajili. Ingia.");showLogin();return;}let nu={name,phone,pass,status:'pending',date:new Date().toLocaleDateString()};users.push(nu);localStorage.setItem('kizzyUsers',JSON.stringify(users));currentUser=nu;localStorage.setItem('kizzyCurrentUser',JSON.stringify(nu));alert("Asante "+name+"! Usajili umepokelewa. Subiri uthibitisho.");updateWelcome();}
+function loginUser(){let phone=document.getElementById('loginPhone').value.trim();let pass=document.getElementById('loginPass').value.trim();let u=users.find(x=>x.phone===phone&&x.pass===pass);if(!u){alert("Namba au Password si sahihi");return;}currentUser=u;localStorage.setItem('kizzyCurrentUser',JSON.stringify(u));alert("Karibu tena "+u.name+"!");updateWelcome();}
+function logoutUser(){currentUser=null;localStorage.removeItem('kizzyCurrentUser');location.reload();}
+function renderUsers(){let h="";if(users.length===0)h="<p style='color:#aaa;font-size:12px'>Hakuna mtu aliyejisajili bado.</p>";users.forEach((u,i)=>{let b=u.status==='verified'?'<span class="badge-ok">✅ Amethibitishwa</span>':u.status==='rejected'?'<span class="badge-no">❌ Amekataliwa</span>':'<span class="badge-wait">⏳ Anasubiri</span>';h+=`<div class="user-card"><b>${u.name}</b> ${b}<br>📞 ${u.phone} • ${u.date}<br><button class="small-btn" style="background:#00ff88" onclick="verifyUser(${i})">THIBITISHA ✅</button><button class="small-btn" style="background:#ff4444;color:#fff" onclick="rejectUser(${i})">KATAZA ❌</button><button class="small-btn" style="background:#333;color:#fff" onclick="deleteUser(${i})">Futa</button></div>`;});document.getElementById('usersList').innerHTML=h;}
+function verifyUser(i){users[i].status='verified';localStorage.setItem('kizzyUsers',JSON.stringify(users));renderUsers();alert("Umemthibitisha "+users[i].name+" ✅");}
+function rejectUser(i){users[i].status='rejected';localStorage.setItem('kizzyUsers',JSON.stringify(users));renderUsers();alert("Umemkataa "+users[i].name+" ❌");}
+function deleteUser(i){if(confirm("Futa huyu mtu?")){users.splice(i,1);localStorage.setItem('kizzyUsers',JSON.stringify(users));renderUsers();}}
+function canDownload(){if(!currentUser){alert("⚠️ JISAJILI KWANZA! Lazima ujisajili na uthibitishwe na Admin.");showRegister();return false;}let u=users.find(x=>x.phone===currentUser.phone);if(!u||u.status!=='verified'){alert("⏳ SUBIRI UTHIBITISHO! "+currentUser.name+", bado haujathibitishwa. WhatsApp: 0632715850");return false;}return true;}
+function render(){let t="",g="";games.forEach((gm,i)=>{let c=`<div class="card" onclick="openDetail(${i})"><span class="trend">TRENDING</span><span class="cat">${gm.cat}</span><img src="${gm.img}" onerror="this.src='https://via.placeholder.com/400x200?text=${encodeURIComponent(gm.name)}'"><div class="card-body"><h3>${gm.name}</h3><p>${gm.cat} • ${gm.date}</p><div class="price">TZS ${gm.price}</div><button class="buy" onclick="event.stopPropagation();buyGame('${gm.name}',${gm.price})">NUNUA</button>${isAdmin?`<button onclick="event.stopPropagation();deleteGame(${i})" style="width:100%;background:#ff4444;color:#fff;border:none;padding:6px;border-radius:6px;margin-top:6px">Futa</button>`:''}</div></div>`;t+=c;g+=c;});document.getElementById('trendingList').innerHTML=t;document.getElementById('gamesList').innerHTML=g;}
+function openDetail(i){if(!canDownload())return;currentGame=games[i];document.getElementById('home').style.display='none';document.getElementById('detailPage').style.display='block';document.getElementById('dImg').src=currentGame.img;document.getElementById('dName').innerText=currentGame.name;document.getElementById('dCat').innerText=currentGame.cat;document.getElementById('dDate').innerText=currentGame.date;document.getElementById('dDesc').innerText=currentGame.desc;document.getElementById('dLink').innerText=currentGame.link;document.getElementById('dPrice').innerText="TZS "+currentGame.price;window.scrollTo(0,0);}
+function backHome(){document.getElementById('detailPage').style.display='none';document.getElementById('home').style.display='block';}
+function showHome(){backHome();window.scrollTo(0,0);}
+function scrollToGames(){document.getElementById('gamesSec').scrollIntoView({behavior:'smooth'});}
+function feelingLucky(){if(!canDownload())return;let r=Math.floor(Math.random()*games.length);openDetail(r);}
+function showPay(){backHome();document.getElementById('paySec').scrollIntoView({behavior:'smooth'});}
+function buyGame(name,price){if(!canDownload())return;document.getElementById('custGame').value=name;document.getElementById('payText').innerHTML=`Unanunua: <b>${name}</b> - Lipa <b>TZS ${price}</b> kwenda <b>0632715850</b>`;showPay();alert(`Umenunua ${name} - TZS ${price}\nTuma pesa 0632715850, kisha weka CODE.`);}
+function buyFromDetail(){if(currentGame)buyGame(currentGame.name,currentGame.price);}
+function askPassword(){if(isAdmin){document.getElementById('addSec').style.display='block';document.getElementById('adminUsersSec').style.display='block';renderUsers();document.getElementById('adminUsersSec').scrollIntoView();return;}let p=prompt("🔒 WEKA PASSWORD YA ADMIN:");if(p===ADMIN_PASSWORD){isAdmin=true;alert("Karibu Admin ✅");document.getElementById('addSec').style.display='block';document.getElementById('adminUsersSec').style.display='block';renderUsers();render();document.getElementById('adminUsersSec').scrollIntoView();}else if(p!==null){alert("❌ PASSWORD SI SAHIHI");}}
+function logoutAdmin(){isAdmin=false;document.getElementById('addSec').style.display='none';document.getElementById('adminUsersSec').style.display='none';render();alert("Umetoka 🔒");}
+function addGame(){if(!isAdmin)return;let n=document.getElementById('gName').value,p=document.getElementById('gPrice').value,c=document.getElementById('gCat').value,img=document.getElementById('gImg').value,link=document.getElementById('gLink').value,d=document.getElementById('gDesc').value;if(!n||!p){alert("Weka Jina na Bei");return;}games.unshift({name:n,price:p,cat:c||"ACTION",img:img||"https://via.placeholder.com/400x200?text="+encodeURIComponent(n),link:link||"https://wa.me/255632715850",desc:d||"Game mpya",date:new Date().toISOString().slice(0,10)});localStorage.setItem('kizzyGames2',JSON.stringify(games));render();alert("Game imewekwa! ✅");showHome();}
+function deleteGame(i){if(!isAdmin)return;if(confirm("Futa hii game?")){games.splice(i,1);localStorage.setItem('kizzyGames2',JSON.stringify(games));render();}}
+function verifyPayment(){let code=document.getElementById('transCode').value.trim();if(code.length<5){alert("Weka CODE sahihi");return;}document.getElementById('verifyOk').style.display='block';let g=document.getElementById('custGame').value,n=document.getElementById('custName').value;setTimeout(()=>{window.open(`https://wa.me/255632715850?text=${encodeURIComponent("NimeLIPA. Jina: "+n+", Game: "+g+", CODE: "+code)}`,'_blank')},1200);}
+render();updateWelcome();
+</script>
+</body>
+</html>
